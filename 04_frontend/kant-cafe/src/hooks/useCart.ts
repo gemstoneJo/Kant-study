@@ -2,6 +2,14 @@
 import { useState, useEffect } from "react";
 import type { CartItem, Menu } from "../lib/cafeTypes";
 
+//Context에서 사용할 타입
+export type CartStore = {
+  cart: CartItem[];
+  total: number;
+  addMenu: (menu: Menu) => void;
+  clearCart: () => void;
+};
+
 // 장바구니 로딩
 const KANT_CART: string = "kant-cart";
 
@@ -11,7 +19,7 @@ function loadCart(): CartItem[] {
 }
 
 // 장바구니 커스텀 훅
-export function useCart() {
+export function useCart(): CartStore {
   // 장바구니 상태 초기화
   const [cart, setCart] = useState<CartItem[]>(loadCart);
 

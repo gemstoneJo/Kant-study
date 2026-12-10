@@ -7,6 +7,8 @@ import MenuCard from "./components/MenuCard";
 import type { Menu } from "./lib/cafeTypes";
 // 커스텀  Hook
 import { useCart } from "./hooks/useCart";
+import { menus } from "./data/menus";
+import { CustomerInfo } from "./components/CustomerInfo";
 
 function App() {
   const { cart, addMenu, total, clearCart } = useCart();
@@ -31,6 +33,7 @@ function App() {
         const data: Menu[] = await res.json();
         setRemoteMenus(data);
       } catch (e) {
+        setRemoteMenus(menus);
         // 오류 메세지 출력
         setError(e instanceof Error ? e.message : "알 수 없는 오류");
       } finally {
@@ -68,14 +71,15 @@ function App() {
       alert("장바구니가 비어있습니다.");
       return;
     }
-    // 장바구니 비우기
-    clearCart;
 
     // TODO : 백앤드 서버에 데이터 전송
     // 확인 메세지 출력
     alert(`${customer}님, 주문이 완료되었습니다.`);
+
+    // 장바구니 비우기
+    clearCart();
+
     // 장바구니 초기화
-    setCart([]);
     setCustomer("");
   }
 
@@ -88,6 +92,9 @@ function App() {
             KANT CAFE
           </p>
           <h1 className="text-2xl font-bold">오늘의 메뉴</h1>
+        </div>
+        <div>
+          <CustomerInfo />
         </div>
       </header>
       {/* 본문: 큰 화면(lg)에서는 3칸 그리드 */}
