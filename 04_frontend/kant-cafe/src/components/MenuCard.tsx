@@ -1,5 +1,5 @@
 // 메뉴 타입 가져오기
-import type { Menu } from "./types";
+import type { Menu } from "../lib/cafeTypes";
 
 // 컴포넌트가 받는 Props 정의
 type Props = {
