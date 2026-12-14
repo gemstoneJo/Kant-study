@@ -1,18 +1,9 @@
-import Link from "next/link";
+/**
+ * /posts/2 => params id = 2
+ */
 
-export default async function PostsPage() {
-  await new Promise((resolve) => setTimeout(resolve, 2000));
-  return (
-    <div>
-      <h1>게시글 목록</h1>
-      <ul>
-        <li>
-          <Link href="/posts/1">첫 번째 포스트</Link>
-        </li>
-        <li>
-          <Link href="/posts/2">두 번째 포스트</Link>
-        </li>
-      </ul>
-    </div>
-  );
+export default async function PostsPage({ params }: PageProps<"/posts/[id]">) {
+  const { id } = await params; // URL의 id값
+  // DB에서 세부 데이터 Fetch 로직 실행
+  return <h1>게시글 번호: {id}</h1>;
 }
