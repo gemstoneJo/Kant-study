@@ -16,7 +16,7 @@ export default function PostForm({ action }: PostFormProps) {
         제목 <input name="title" required />
       </label>
       <label>
-        내용 <textarea name="content required" id=""></textarea>
+        내용 <textarea name="content" required></textarea>
       </label>
       {/* 처리 중에 중복 제출을 방지하기 위해 버튼을 비활성화 */}
       <button type="submit" disabled={pending}>

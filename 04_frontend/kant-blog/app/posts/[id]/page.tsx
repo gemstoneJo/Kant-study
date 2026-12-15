@@ -7,7 +7,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
   const { id } = await params; // URL의 id값
 
   // 임의로 오류 발생 id=500
-  if (id === "500") throw new Error("오류테스트");
+  // if (id === "500") throw new Error("오류테스트");
 
   // DB에서 세부 데이터 Fetch 로직 실행
   return (
