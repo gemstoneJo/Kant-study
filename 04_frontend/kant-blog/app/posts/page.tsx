@@ -9,18 +9,21 @@ export default async function PostsPage() {
 
   return (
     <div>
-      <h1>게시글 목록</h1>
-      {/* 결과가 없을 때 안내문구 표시 */}
+      <h1 className="mt-4 mb-2 text-2xl font-bold">게시글 목록</h1>
+
       {posts.length === 0 && <p>게시글이 없습니다.</p>}
-      <ul>
+
+      <ul className="list-disc space-y-2 pl-5">
         {posts.map((post) => (
           <li key={post.id}>
-            <Link href={`/posts/${post.id}`}>{post.title}</Link>
+            <Link
+              href={`/posts/${post.id}`}
+              className="hover:text-blue-600 hover:underline"
+            >
+              {post.title}
+            </Link>
           </li>
         ))}
-        {/* <li>
-          <Link href="/posts/2">두 번째 포스트</Link>
-        </li> */}
       </ul>
     </div>
   );
