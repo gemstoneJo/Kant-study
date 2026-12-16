@@ -13,19 +13,17 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
   if (!post) notFound();
 
   return (
-    <div>
-      <h1>게시글 번호: {post.id}</h1>
-      <p>{post.title}</p>
-      <p>{post.content}</p>
-      <LikeButton />
-      {/* 수정 페이지로 이동 */}
-      <p>
+    <article className="panel reading">
+      <Link className="back" href="/posts">← 글 목록</Link>
+      <h1>{post.title}</h1>
+      <small>게시글 번호 {post.id}</small>
+      <p className="copy">{post.content}</p>
+      <div className="tools">
+        <LikeButton />
         <Link href={`/posts/${post.id}/edit`}>수정</Link>
-      </p>
-
-      {/* 삭제 컴포넌트 추가 */}
-      <DeletePostForm id={post.id} />
-    </div>
+        <DeletePostForm id={post.id} />
+      </div>
+    </article>
   );
 }
 

@@ -1,24 +1,8 @@
-import Image from "next/image";
-
 export default function AboutPage() {
   return (
     <>
-      <p>블로그 소개</p>
-
-      {/* public/images/profile.jpg => /images/profile.jpg
-          <img src="" />
-          eager : 바로 로딩
-          lazy : 스크롤 다운했을 때 이미지 근처를 렌더링할 때 로딩
-          
-      */}
-
-      <Image
-        src="/images/profile.jpg"
-        alt="개발자 프로필 사진"
-        width={200}
-        height={160}
-        loading="eager"
-      />
+      <h1>블로그 소개</h1>
+      <p>수업에서 배운 내용과 실습 과정을 기록하는 공간입니다.</p>
     </>
   );
 }

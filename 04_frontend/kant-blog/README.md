@@ -1,36 +1,12 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+필수 기능
 
-## Getting Started
+- F1 회원 목록 — 최신 가입순으로 회원번호, 이메일, 이름, 가입일을 표시하고 가입 및 수정 화면으로 연결했습니다.
+- F2 회원가입 — 빈 값, 비밀번호 확인 불일치, 이메일 중복을 검사합니다.
+- F3 회원 수정 — 기존 이메일과 이름을 불러와 수정하고, 잘못되거나 존재하지 않는 회원번호는 404 화면으로 처리합니다.
+- [ ] F4 회원 삭제 — 미구현
 
-First, run the development server:
+어려웠던 점과 해결 방법
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. 가입 폼을 모두 채워도 빈 값 오류가 발생했습니다. 두 비밀번호 입력란의 name이 같아서 password와 passwordConfirm으로 구분했습니다.
+2. 회원가입 페이지가 열리지 않아 서버 액션 파일에 있던 페이지 컴포넌트를 app/members/new/page.tsx로 옮겨 기본 내보내기로 지정했습니다.
+3. 회원번호 검사 함수를 불러올 때 오류가 발생했습니다. isValidMemberId가 기본 내보내기인 것을 확인하고 import에서 중괄호를 제거했습니다.

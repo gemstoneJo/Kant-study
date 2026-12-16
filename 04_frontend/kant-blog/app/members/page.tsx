@@ -11,15 +11,13 @@ export default async function MembersPage() {
           <h1>회원 목록</h1>
           <p>전체 회원 <strong>{members.length}명</strong></p>
         </div>
-        <Link className="join" href="/members/new">＋ 회원가입</Link>
+        <Link className="join" href="/members/new">회원가입</Link>
       </header>
 
       {members.length === 0 && <p className="empty">가입한 회원이 없습니다.</p>}
       <ul>
         {members.map((member) => (
           <li key={member.id}>
-            {/* 이름 첫 글자를 프로필 이미지 대신 표시 */}
-            <span className="avatar" aria-hidden="true">{member.name[0]}</span>
             <div className="who">
               <b>{member.name}</b>
               <small>회원번호 {member.id}</small>

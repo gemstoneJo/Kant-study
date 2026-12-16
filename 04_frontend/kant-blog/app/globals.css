@@ -1,32 +1,203 @@
-/* @ㅇimport CSS 표준문법
-  다른 스타일시트를 임포트
- */
 @import "tailwindcss";
 
-/* Tailwindcss의 기본 레이어 */
-@layer base {
-  body {
-    @apply bg-amber-50 m-4 text-[1rem];
-  }
+/* 전체 배경과 본문 */
+body {
+  margin: 0;
+  background: #f5f6f8;
+  color: #202936;
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
 }
 
-@layer components {
-  .post-form {
-    @apply flex flex-col gap-3 max-w-md;
+nav,
+main {
+  width: min(720px, 92%);
+  margin: auto;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 26px);
+  padding: 22px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+nav a {
+  color: #455368;
+}
+
+nav a:last-child,
+a:hover,
+.back,
+.edit {
+  color: #1768d4;
+}
+
+main {
+  background: white;
+  border: 1px solid #e8ebef;
+  border-radius: 16px;
+  padding: clamp(20px, 5vw, 36px);
+  margin-bottom: 40px;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+p,
+small,
+.joined {
+  color: #586578;
+}
+li {
+  padding: 16px 0;
+}
+li + li {
+  border-top: 1px solid #edf0f4;
+}
+li:last-child {
+  padding-bottom: 0;
+}
+
+/* 회원 목록 */
+.directory header,
+.directory li,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.directory header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.directory h1 {
+  margin: 0;
+}
+.directory p,
+.joined,
+small {
+  font-size: 14px;
+}
+.who {
+  flex: 1;
+  min-width: 0;
+}
+.who small {
+  margin-left: 10px;
+}
+.edit {
+  font-weight: 600;
+}
+
+/* 글 작성과 회원가입에 같은 폼 스타일 적용 */
+.post-form,
+.post-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-form {
+  gap: 18px;
+  margin-top: 22px;
+}
+.post-form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input:not([type="hidden"]),
+textarea {
+  border: 1px solid #dce1e8;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+textarea {
+  min-height: 230px;
+}
+input:focus,
+textarea:focus {
+  outline: 2px solid #3182f6;
+}
+
+button,
+.join {
+  background: #1969d8;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover,
+.join:hover {
+  background: #125bbd;
+  color: white;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+form p {
+  color: #c52e42;
+}
+form p:empty {
+  display: none;
+}
+.reading h1 {
+  margin: 18px 0 4px;
+}
+.copy {
+  white-space: pre-wrap;
+  margin: 28px 0;
+  line-height: 1.85;
+}
+.tools {
+  flex-wrap: wrap;
+}
+.tools a {
+  margin-left: auto;
+}
+.tools > button {
+  background: #f2f4f6;
+  color: #344256;
+}
+.tools form button,
+form + form button {
+  background: #fff1f2;
+  color: #bf3040;
+}
+form + form {
+  margin-top: 16px;
+}
+
+@media (max-width: 540px) {
+  nav {
+    font-size: 14px;
   }
-  .post-form label {
-    @apply flex flex-col gap-1;
+  .directory li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
   }
-  .post-form input,
-  .post-form textarea,
-  .post-form button {
-    @apply border border-gray-400 rounded px-2 py-1;
+  .joined {
+    grid-column: 1;
   }
-  .post-form input,
-  .post-form textarea {
-    @apply w-full;
-  }
-  .post-form button {
-    @apply self-start;
+  .edit {
+    grid-column: 2;
+    grid-row: 1 / 3;
   }
 }
