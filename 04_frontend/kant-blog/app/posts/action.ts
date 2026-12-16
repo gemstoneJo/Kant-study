@@ -28,7 +28,7 @@ export async function createPost(
   // DB Insert 로직
   try {
     await pool.query(
-      "INSERT INTO public.posts(title, content)VALUES ($1, $2)",
+      "INSERT INTO public.posts (title, content) VALUES ($1, $2)",
 
       [title, content],
     );
@@ -53,7 +53,7 @@ export async function updatePost(
 
   try {
     const result = await pool.query(
-      "UPDATE public.posts SET title = $1, content = $2 WHERE id =$3",
+      "UPDATE public.posts SET title = $1, content = $2 WHERE id = $3",
       [title, content, id],
     );
     if (result.rowCount === 0) return "수정할 글이 없습니다.";
@@ -72,7 +72,7 @@ export async function deletePost(
 ): Promise<string> {
   const id = Number(formData.get("id"));
   try {
-    const result = await pool.query("DELETE FROM public.posts WHERE id=$1", [
+    const result = await pool.query("DELETE FROM public.posts WHERE id = $1", [
       id,
     ]);
     if (result.rowCount === 0) return "삭제할 글이 없습니다.";
@@ -82,5 +82,5 @@ export async function deletePost(
   }
   revalidatePath("/posts");
   revalidatePath(`/posts/${id}`);
-  redirect("/posts/");
+  redirect("/posts");
 }

@@ -10,6 +10,7 @@ export default function DeletePostForm({ id }: { id: number }) {
 
   return (
     <form action={formAction}>
+      {/* 삭제 대상 글번호 서버로 전달 */}
       <input type="hidden" name="id" value={id} />
       <button type="submit" disabled={pending}>
         {pending ? "삭제 중 ..." : "삭제"}

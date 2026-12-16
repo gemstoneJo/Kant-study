@@ -31,9 +31,9 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
 
 /**
  * <form>
- * <input name="userID" value""/>
- * <input name="email" value""/>
- * <input name="userName value=""/>
+ * <input name="userId" value="" />
+ * <input name="email" value="" />
+ * <input name="userName" value="" />
  * <button type="submit" onClick="자바스크립트">저장</button>
  * </form>
  * GET / POST
