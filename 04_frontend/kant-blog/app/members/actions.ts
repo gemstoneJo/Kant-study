@@ -44,3 +44,39 @@ export async function createMember(
   revalidatePath("/members");
   redirect("/members");
 }
+
+export async function updateMember(
+  _prev: string,
+  formData: FormData,
+): Promise<string> {
+  const id = Number(formData.get("id"));
+  const email = String(formData.get("email") || "").trim();
+  const name = String(formData.get("name") || "").trim();
+
+  if (!isValidMemberId(id)) {
+    return "잘못된 회원번호입니다.";
+  }
+
+  if (!email || !name) {
+    return "모든 값을 입력하세요.";
+  }
+
+  try {
+    const result = await pool.query(
+      "UPDATE public.members SET email = $1, name = $2 WHERE id = $3",
+      [email, name, id],
+    );
+    if (result.rowCount === 0) {
+      return "수정할 회원이 없습니다.";
+    }
+  } catch (error) {
+    if (isDuplicateEmail(error)) {
+      return "이미 가입된 이메일입니다.";
+    }
+    console.error(error);
+    return "회원 정보 수정에 실패했습니다.";
+  }
+
+  revalidatePath("/members");
+  redirect("/members");
+}

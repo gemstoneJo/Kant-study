@@ -30,16 +30,19 @@ export default function MemberForm({ action, member }: MemberFormProps) {
         <input type="text" name="name" required defaultValue={member?.name} />
       </label>
 
-      <label>
-        비밀번호
-        <input type="password" name="password" required />
-      </label>
+      {!member && (
+        <>
+          <label>
+            비밀번호
+            <input type="password" name="password" required />
+          </label>
 
-      <label>
-        비밀번호 확인
-        <input type="password" name="passwordConfirm" required />
-      </label>
-
+          <label>
+            비밀번호 확인
+            <input type="password" name="passwordConfirm" required />
+          </label>
+        </>
+      )}
       <button type="submit" disabled={pending}>
         {pending ? "저장 중..." : "저장"}
       </button>
